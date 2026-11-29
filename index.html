@@ -55,7 +55,16 @@ input,textarea,select{border-radius:14px!important}
 
 <section class="view" id="page-profile"><div class="sectiontitle"><div><h2>پروفایل من 🌷</h2><p>فضای شخصی خودت را بساز.</p></div></div><div class="card"><div class="pair"><div class="avatar" id="profileEmoji" style="width:65px;height:65px;font-size:30px">🌼</div><div><b id="profileTitle">دانش‌آموز</b><small id="profileSub" class="muted">عضو باشگاه رشدینو</small></div></div><div class="formgrid mt"><div class="field"><label>نام نمایشی</label><input id="myName" placeholder="نام تو"></div><div class="field"><label>پایه تحصیلی</label><select id="grade"><option>دهم</option><option>یازدهم</option><option>دوازدهم</option><option>دانشجو</option><option>سایر</option></select></div><div class="field"><label>شکلک پروفایل</label><select id="emoji"><option>🌼</option><option>🐻</option><option>🦊</option><option>🐼</option><option>🌻</option><option>🐣</option></select></div><div class="field"><label>هدف هفتگی (ساعت)</label><input id="goal" type="number" min="1" max="100"></div><div class="field full"><label>شعار شخصی</label><input id="motto" placeholder="هر روز یک قدم جلوتر"></div></div><button class="btn mt" onclick="saveProfile()">ذخیره پروفایل</button></div></section>
 
-<section class="view" id="page-settings"><div class="sectiontitle"><div><h2>تنظیمات و پشتیبان ⚙️</h2><p>از اطلاعاتت مراقبت کن.</p></div></div><div class="cols"><div class="card"><h3 style="font-size:13px">داده‌ها و پشتیبان</h3><p class="muted" style="font-size:9px;line-height:2">برای جابه‌جایی اطلاعات بین دستگاه‌ها از فایل پشتیبان استفاده کن. این روش همگام‌سازی زنده نیست.</p><button class="btn" style="width:100%;margin:5px 0" onclick="exportData()">⬇️ دریافت نسخه پشتیبان</button><label class="btn alt" style="display:block;text-align:center;margin:5px 0">⬆️ بازیابی نسخه پشتیبان<input type="file" accept=".json" hidden onchange="importData(event)"></label><button class="btn ghost" style="width:100%;margin:5px 0" onclick="print()">🖨️ چاپ گزارش</button></div><div class="card"><h3 style="font-size:13px">اتصال آنلاین چنددستگاهی 🌐</h3><p class="muted" style="font-size:9px;line-height:2">این فایل مستقل است و اطلاعات را در حافظه همین مرورگر نگه می‌دارد. برای استفاده واقعی دو نفر از دو گوشی، باید سرویس پایگاه داده، احراز هویت، قوانین دسترسی و همگام‌سازی زنده راه‌اندازی شود. تا آن زمان، اتاق مشترک در حالت پیش‌نمایش محلی است.</p><span class="tag pink">وضعیت: ذخیره‌سازی محلی</span></div></div><div class="card mt"><h3 style="font-size:13px">حریم خصوصی</h3><p class="muted" style="font-size:9px">قبل از پاک‌کردن داده‌های سایت یا مرورگر، نسخه پشتیبان بگیر.</p><button class="btn danger" onclick="resetAll()">پاک‌کردن همه اطلاعات این مرورگر</button></div></section>
+<section class="view" id="page-settings"><div class="sectiontitle"><div><h2>تنظیمات و پشتیبان ⚙️</h2><p>از اطلاعاتت مراقبت کن.</p></div></div><div class="cols"><div class="card"><h3 style="font-size:13px">داده‌ها و پشتیبان</h3><p class="muted" style="font-size:9px;line-height:2">برای جابه‌جایی اطلاعات بین دستگاه‌ها از فایل پشتیبان استفاده کن. این روش همگام‌سازی زنده نیست.</p><button class="btn" style="width:100%;margin:5px 0" onclick="exportData()">⬇️ دریافت نسخه پشتیبان</button><label class="btn alt" style="display:block;text-align:center;margin:5px 0">⬆️ بازیابی نسخه پشتیبان<input type="file" accept=".json" hidden onchange="importData(event)"></label><button class="btn ghost" style="width:100%;margin:5px 0" onclick="print()">🖨️ چاپ گزارش</button></div><div class="card"><h3 style="font-size:13px">اتصال آنلاین چنددستگاهی 🌐</h3><p class="muted" style="font-size:9px;line-height:2">این فایل مستقل است و اطلاعات را در حافظه همین مرورگر نگه می‌دارد. برای استفاده واقعی دو نفر از دو گوشی، باید سرویس پایگاه داده، احراز هویت، قوانین دسترسی و همگام‌سازی زنده راه‌اندازی شود. تا آن زمان، اتاق مشترک در حالت پیش‌نمایش محلی است.</p><span class="tag pink">وضعیت: ذخیره‌سازی محلی</span></div></div>
+<div class="card mt">
+  <h3 style="font-size:13px">پشتیبان تلگرام ☁️</h3>
+  <p class="muted" style="font-size:9px;line-height:2">برای فرستادن نسخه پشتیبان به گفت‌وگوی خصوصی ربات رشدینو، کلید خصوصی‌ای را که در پروژه پشتیبان ساخته‌ای وارد کن. کلید در همین مرورگر ذخیره می‌شود و داخل کد عمومی سایت قرار نمی‌گیرد.</p>
+  <div class="field"><label>کلید خصوصی پشتیبان</label><input id="telegramBackupKey" type="password" autocomplete="off" placeholder="کلید خصوصی خودت را اینجا وارد کن"></div>
+  <button class="btn" style="width:100%;margin:5px 0" onclick="saveTelegramBackupKey()">ذخیره کلید در این گوشی</button>
+  <button class="btn pink" style="width:100%;margin:5px 0" onclick="sendTelegramBackup()">ارسال پشتیبان به تلگرام</button>
+  <p id="telegramBackupStatus" class="muted" style="font-size:9px;line-height:2">پشتیبان خودکار هنگام بازبودن سایت و هر ۶ ساعت یک‌بار تلاش می‌شود؛ وقتی سایت بسته است، اجرای خودکار تضمین‌شده نیست.</p>
+</div>
+<div class="card mt"><h3 style="font-size:13px">حریم خصوصی</h3><p class="muted" style="font-size:9px">قبل از پاک‌کردن داده‌های سایت یا مرورگر، نسخه پشتیبان بگیر.</p><button class="btn danger" onclick="resetAll()">پاک‌کردن همه اطلاعات این مرورگر</button></div></section>
 </main></div>
 
 <div class="modal" id="taskModal"><div class="modalbox"><div class="modalhead"><h3>افزودن فعالیت تازه ✨</h3><button class="close" onclick="closeModal('taskModal')">✕</button></div><div class="formgrid"><div class="field full"><label>عنوان فعالیت</label><input id="newTitle" placeholder="مثلاً مرور درس دوم جامعه‌شناسی"></div><div class="field"><label>درس / دسته</label><input id="newSubject" placeholder="مثلاً جامعه‌شناسی"></div><div class="field"><label>روز هفته</label><select id="newDay"><option value="0">شنبه</option><option value="1">یکشنبه</option><option value="2">دوشنبه</option><option value="3">سه‌شنبه</option><option value="4">چهارشنبه</option><option value="5">پنجشنبه</option><option value="6">جمعه</option></select></div><div class="field"><label>زمان هدف (دقیقه)</label><input id="newDuration" type="number" value="60"></div><div class="field"><label>اولویت</label><select id="newPriority"><option>معمولی</option><option>مهم</option><option>ضروری</option></select></div></div><button class="btn mt" style="width:100%" onclick="addTask()">افزودن به برنامه</button></div></div>
@@ -151,6 +160,86 @@ window.HamsirPlannerLibrary = {
 
 <!-- رشدینو: این نسخه، رابط کاربری و امکانات ذخیره‌سازی محلی فایل اصلی را حفظ می‌کند.
      ورود چندکاربره و همگام‌سازی واقعی بین دستگاه‌ها هنوز به سرویس پشتیبان نیاز دارد. -->
+
+<script>
+/* پشتیبان تلگرام رشدینو: کلید فقط در حافظه همین مرورگر ذخیره می‌شود. */
+(function(){
+  const TG_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbz7NKc458oJsUxn14FOIZC3SSo-OlHpxOuRHbZQKyaguBQd3wleDWxbeJNwc9UEkeC_GA/exec";
+  const TG_KEY_STORAGE = 'roshdino_telegram_backup_key_v1';
+  const TG_LAST_STORAGE = 'roshdino_telegram_backup_last_v1';
+  const TG_INTERVAL = 6 * 60 * 60 * 1000;
+
+  function backupStatus(message) {
+    const el = document.getElementById('telegramBackupStatus');
+    if (el) el.textContent = message;
+  }
+
+  window.saveTelegramBackupKey = function() {
+    const input = document.getElementById('telegramBackupKey');
+    const key = input ? input.value.trim() : '';
+    if (!key) return toast('کلید خصوصی را وارد کن.');
+    localStorage.setItem(TG_KEY_STORAGE, key);
+    input.value = '';
+    backupStatus('کلید فقط روی همین گوشی ذخیره شد. برای آزمایش، دکمه ارسال پشتیبان را بزن.');
+    toast('کلید پشتیبان ذخیره شد.');
+  };
+
+  window.sendTelegramBackup = async function(isAutomatic) {
+    const key = localStorage.getItem(TG_KEY_STORAGE) || '';
+    if (!key) {
+      if (!isAutomatic) toast('اول کلید خصوصی پشتیبان را وارد و ذخیره کن.');
+      backupStatus('برای فعال‌کردن پشتیبان تلگرام، کلید خصوصی را وارد و ذخیره کن.');
+      return;
+    }
+    const payload = {
+      key,
+      backup: {
+        app: 'Roshdino',
+        version: 1,
+        createdAt: new Date().toISOString(),
+        data: S
+      }
+    };
+    try {
+      backupStatus('در حال فرستادن درخواست پشتیبان به تلگرام…');
+      await fetch(TG_BACKUP_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      localStorage.setItem(TG_LAST_STORAGE, String(Date.now()));
+      backupStatus('درخواست ارسال شد. چون مرورگر پاسخ سرویس را نمایش نمی‌دهد، برای اطمینان گفت‌وگوی ربات رشدینو را باز کن و فایل JSON را بررسی کن.');
+      if (!isAutomatic) toast('درخواست پشتیبان فرستاده شد؛ تلگرام را بررسی کن.');
+    } catch (error) {
+      backupStatus('ارسال انجام نشد. اینترنت را بررسی کن و دوباره تلاش کن.');
+      if (!isAutomatic) toast('ارسال پشتیبان ناموفق بود.');
+    }
+  };
+
+  function maybeAutomaticBackup() {
+    const key = localStorage.getItem(TG_KEY_STORAGE);
+    if (!key) return;
+    const last = Number(localStorage.getItem(TG_LAST_STORAGE) || 0);
+    if (!last || Date.now() - last >= TG_INTERVAL) {
+      setTimeout(() => window.sendTelegramBackup(true), 3500);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    maybeAutomaticBackup();
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        const last = Number(localStorage.getItem(TG_LAST_STORAGE) || 0);
+        if (localStorage.getItem(TG_KEY_STORAGE) && Date.now() - last >= TG_INTERVAL) {
+          window.sendTelegramBackup(true);
+        }
+      }
+    }, 10 * 60 * 1000);
+  });
+})();
+</script>
+
 </body></html>
 <!-- راهنمای داخلی و مرجع قابلیت‌ها -->
 <!-- راهنمای شروع: نام خودت را در پروفایل وارد کن، هدف هفتگی را واقع‌بینانه تعیین کن، سپس از برنامه‌ریزی فعالیت‌های هر روز را اضافه کن. برای هر فعالیت زمان هدف و اولویت انتخاب کن. بعد از پایان، زمان واقعی و کیفیت انجام را ثبت کن. -->
