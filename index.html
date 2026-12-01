@@ -139,8 +139,84 @@ html[data-theme="dark"] .room-plan-editor,html[data-theme="dark"] .report-previe
 html[data-theme="dark"] .room-notice{background:#3b3020;color:#f2d89e;border-color:#6b5630}
 @media(max-width:600px){.room-members{grid-template-columns:1fr}.room-code-row{align-items:flex-start;flex-direction:column}.room-actions>*{flex:1}}
 </style>
+<style id="roshdino-next-motion-and-profile">
+/* رشدینو — لایه بصری سینمایی و پروفایل شخصی */
+
+:root{--motion-purple:#8069e8;--motion-pink:#f18dbb;--motion-blue:#69b9ed}
+body{isolation:isolate}
+.back{z-index:-2!important}
+#rd-motion-world{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;perspective:900px}
+.rd-aurora{position:absolute;width:55vw;height:55vw;min-width:300px;min-height:300px;border-radius:50%;filter:blur(65px);opacity:.19;mix-blend-mode:screen;animation:rdAurora 19s ease-in-out infinite alternate}
+.rd-a1{background:#a18aff;top:-25%;right:-15%}.rd-a2{background:#ff91c8;bottom:-30%;left:-20%;animation-delay:-7s}.rd-a3{background:#66d5ed;top:35%;left:38%;width:30vw;height:30vw;animation-delay:-12s}
+@keyframes rdAurora{0%{transform:translate3d(0,0,0) scale(.8) rotate(0)}50%{transform:translate3d(12vw,8vh,80px) scale(1.2) rotate(120deg)}100%{transform:translate3d(-8vw,-6vh,-40px) scale(.95) rotate(240deg)}}
+.rd-starfield{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#bcaeffaa 45%,transparent 60%),radial-gradient(2px 2px at 70% 65%,#f7a9d2aa 45%,transparent 60%),radial-gradient(1px 1px at 45% 80%,#8dddf0aa 45%,transparent 60%);background-size:230px 210px,310px 280px,170px 190px;animation:rdStars 35s linear infinite;opacity:.65}
+@keyframes rdStars{to{background-position:230px 420px,-310px 560px,170px -380px}}
+.rd-orbit{position:fixed;z-index:0;pointer-events:none;width:180px;height:180px;border:1px solid #a48df322;border-radius:50%;right:-100px;top:24%;box-shadow:0 0 0 22px #a48df30a,0 0 0 48px #a48df307;animation:rdOrbit 22s linear infinite}
+@keyframes rdOrbit{to{transform:rotate(360deg)}}
+.view.on{animation:rdPageIn .72s cubic-bezier(.16,1,.3,1) both}
+@keyframes rdPageIn{0%{opacity:0;transform:translateY(22px) scale(.985);filter:blur(8px)}65%{filter:blur(0)}100%{opacity:1;transform:none}}
+.card,.stat,.hero,.modalbox,.member-card{transform-style:preserve-3d;backface-visibility:hidden}
+.card,.stat,.member-card{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s}
+.card:hover,.member-card:hover{transform:translateY(-5px) rotateX(1deg);box-shadow:0 24px 55px #6046a51c}
+.stat:hover{transform:translateY(-7px) scale(1.018);box-shadow:0 24px 48px #8069e82b}
+.brandmark{position:relative;isolation:isolate;overflow:hidden}
+.brandmark:before{content:"";position:absolute;inset:-80%;z-index:-1;background:conic-gradient(transparent,#ffffffbb,transparent 28%);animation:rdSpin 4s linear infinite}
+@keyframes rdSpin{to{transform:rotate(360deg)}}
+.hero{isolation:isolate}
+.hero:after{content:"";position:absolute;inset:-80% -20%;z-index:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,#ffffff25 48%,#ffffff55 50%,#ffffff18 53%,transparent 64%);transform:translateX(-70%) rotate(-12deg);animation:rdHeroSweep 8s ease-in-out infinite}
+@keyframes rdHeroSweep{0%,45%{transform:translateX(-70%) rotate(-12deg)}75%,100%{transform:translateX(70%) rotate(-12deg)}}
+.hero>*{position:relative;z-index:1}.hero .heroart{z-index:2;animation:rdPlant 5s ease-in-out infinite}
+@keyframes rdPlant{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-17px) rotate(7deg) scale(1.06)}}
+.btn,.link,.ibtn,.check{position:relative;overflow:hidden}
+.btn:before,.link:before,.ibtn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff55 50%,transparent 75%);transform:translateX(-120%);transition:transform .65s}
+.btn:hover:before,.link:hover:before,.ibtn:hover:before{transform:translateX(120%)}
+.bar span{position:relative;overflow:hidden}
+.bar span:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,#ffffff88,transparent);transform:translateX(-100%);animation:rdBarShine 3.5s ease-in-out infinite}
+@keyframes rdBarShine{to{transform:translateX(120%)}}
+.rd-particle{position:fixed;z-index:120;pointer-events:none;font-size:var(--s,18px);left:var(--x);top:var(--y);animation:rdParticle var(--d,1.8s) cubic-bezier(.12,.7,.25,1) forwards;filter:drop-shadow(0 3px 7px #8069e855)}
+@keyframes rdParticle{0%{opacity:0;transform:translate3d(0,0,0) scale(.2) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(var(--sc,1.2)) rotate(var(--rot,240deg))}}
+.rd-ripple{position:absolute;border-radius:50%;pointer-events:none;background:#fff9;transform:scale(0);animation:rdRipple .65s ease-out forwards}
+@keyframes rdRipple{to{transform:scale(4);opacity:0}}
+.rd-toast-flare{position:fixed;z-index:89;inset:0;pointer-events:none;background:radial-gradient(circle at 90% 95%,#a68cff44,transparent 35%);animation:rdFlare .7s ease-out forwards}
+@keyframes rdFlare{to{opacity:0}}
+#rd-cursor-glow{position:fixed;width:220px;height:220px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,#b8a6ff1b,transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+@media(hover:hover) and (pointer:fine){#rd-cursor-glow{opacity:1}}
+@media(max-width:780px){.rd-aurora{filter:blur(45px);opacity:.15}.rd-orbit{width:100px;height:100px;right:-65px}.card:hover,.member-card:hover,.stat:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.rd-aurora,.rd-starfield,.rd-orbit,.brandmark:before,.hero:after,.hero .heroart,.bar span:after{animation:none!important}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.back{z-index:-2!important;background:radial-gradient(ellipse at 85% 4%,#e9e1ff,transparent 34%),radial-gradient(ellipse at 3% 92%,#ffe8f3,transparent 34%),#faf9ff!important}
+.back .orb,.back .doodle{display:none!important}
+.rd-aurora{opacity:.13;filter:blur(75px)}
+.rd-starfield{opacity:.4}
+.profile-cover{height:205px;border-radius:25px;overflow:hidden;position:relative;margin-bottom:-55px;background:linear-gradient(115deg,#5141a7,#8069e8 43%,#c47be8 72%,#f18dbb);box-shadow:0 18px 48px #7057e82b;background-size:cover;background-position:center}
+.profile-cover:before,.profile-cover:after{content:"";position:absolute;border:1px solid #ffffff44;border-radius:50%;width:310px;height:310px;left:-75px;top:-180px;box-shadow:0 0 0 24px #ffffff12,0 0 0 52px #ffffff0a}
+.profile-cover:after{width:190px;height:190px;left:auto;right:9%;top:80px;box-shadow:0 0 0 20px #ffffff0a,0 0 0 44px #ffffff08}
+.profile-cover-shine{position:absolute;inset:-70%;background:linear-gradient(110deg,transparent 43%,#ffffff35 50%,transparent 57%);transform:translateX(-55%) rotate(-12deg);animation:rdHeroSweep 9s ease-in-out infinite}
+.profile-identity{position:absolute;right:25px;bottom:18px;display:flex;align-items:end;gap:14px;color:#fff;z-index:2}
+.profile-identity-text{padding-bottom:7px;text-shadow:0 2px 12px #291b5b66}.profile-identity-text b{display:block;font-size:19px}.profile-identity-text small{display:block;font-size:10px;opacity:.88;margin-top:3px}.profile-identity-text .profile-bio-preview{font-size:9px;opacity:.78;max-width:min(65vw,420px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-photo-frame{width:92px;height:92px;border-radius:28px;padding:4px;background:linear-gradient(145deg,#fff,#e8dfff,#f8cce4);box-shadow:0 10px 28px #291b5b55;position:relative}
+.profile-photo{width:100%;height:100%;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#ffc5df,#bcb0ff);font-size:35px;background-position:center;background-size:cover;overflow:hidden;border:2px solid #fff}
+.profile-online-dot{position:absolute;width:15px;height:15px;border-radius:50%;background:#53e0b0;border:3px solid white;bottom:3px;left:3px;box-shadow:0 0 0 5px #53e0b033}
+.profile-cover-label{position:absolute;left:22px;bottom:22px;color:#ffffff99;font-size:9px;letter-spacing:3px;font-weight:800}
+.profile-editor-card{position:relative;padding-top:72px}
+.profile-editor-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.profile-editor-heading b{display:block;font-size:14px}.profile-editor-heading small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.profile-upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profile-upload-tile{border:1px solid var(--line);border-radius:17px;padding:14px;display:grid;justify-items:start;gap:6px;background:linear-gradient(145deg,#fcfbff,#f8f5ff)}
+.profile-upload-tile b{font-size:11px}.profile-upload-tile small{font-size:9px;color:var(--muted);min-height:26px}.profile-upload-icon{width:34px;height:34px;border-radius:11px;background:#eee9ff;color:#7057e8;display:grid;place-items:center;font-size:20px}
+.profile-text-button{font-size:9px;color:#a16a9a;background:transparent;padding:4px 2px}.profile-color-input{height:42px;padding:4px!important;cursor:pointer}.profile-preview-note{font-size:9px;line-height:2;color:var(--muted);background:#f7f4ff;border:1px solid #eee8ff;border-radius:12px;padding:10px 12px;margin-top:12px}
+.profile-photo-frame[data-frame="minimal"]{background:#fff;padding:3px;box-shadow:0 8px 20px #241e4022}
+.profile-photo-frame[data-frame="orbit"]{border-radius:50%;padding:5px;background:conic-gradient(#69b9ed,#f18dbb,#ffd66e,#8069e8,#69b9ed);animation:rdSpin 12s linear infinite}
+.profile-photo-frame[data-frame="orbit"] .profile-photo{border-radius:50%}
+html[data-theme="dark"] .profile-editor-card{background:#211c34;color:var(--ink)}
+html[data-theme="dark"] .profile-upload-tile{background:#29233e;border-color:#403755}
+html[data-theme="dark"] .profile-preview-note{background:#2a2340;border-color:#403755;color:#c4bdd9}
+@media(max-width:600px){.profile-cover{height:185px;border-radius:21px}.profile-identity{right:15px;bottom:13px;gap:10px}.profile-photo-frame{width:78px;height:78px;border-radius:24px}.profile-photo{border-radius:20px}.profile-identity-text b{font-size:16px}.profile-cover-label{left:13px;bottom:14px;font-size:7px}.profile-editor-card{padding:68px 13px 15px}.profile-upload-grid{gap:7px}.profile-upload-tile{padding:10px}.profile-upload-tile small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.profile-cover-shine,.profile-photo-frame[data-frame="orbit"]{animation:none!important}}
+</style>
 </head><body>
-<div class="back"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><span class="doodle d1">✿</span><span class="doodle d2">✦</span><span class="doodle d3">☁️</span><span class="doodle d4">♡</span></div>
+<div class="back"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+<div id="rd-motion-world" aria-hidden="true"><i class="rd-aurora rd-a1"></i><i class="rd-aurora rd-a2"></i><i class="rd-aurora rd-a3"></i><i class="rd-starfield"></i></div>
+<div class="rd-orbit" aria-hidden="true"></div><div id="rd-cursor-glow" aria-hidden="true"></div>
 <div class="app"><aside class="side"><div class="brand"><div class="brandmark">✦</div><div><b>رشدینو</b><small>باشگاه هوشمند پیشرفت</small></div></div><div class="navlabel">فضای شخصی</div><nav class="nav">
 <button class="on" data-page="home"><i>🏡</i>خانه</button><button data-page="planner"><i>🗓️</i>برنامه‌ریزی</button><button data-page="room"><i>🫶</i>اتاق مشترک</button><button data-page="analytics"><i>📈</i>تحلیل عملکرد</button><button data-page="challenge"><i>🏆</i>رقابت</button><button data-page="tools"><i>🧠</i>جعبه ابزار</button><button data-page="profile"><i>🌷</i>پروفایل</button><button data-page="settings"><i>⚙️</i>تنظیمات</button><a class="maze-nav" href="https://biomaze.ir/login" target="_blank" rel="noopener noreferrer" aria-label="ورود مستقیم به پنل ماز"><i>🧩</i>ماز</a></nav><div class="sidefoot"><div class="avatar" id="sideEmoji">🌼</div><div><b id="sideName">رشدینو</b><small>عضو باشگاه رشد</small></div></div></aside>
 <main class="main"><header class="top"><div><small id="dateText">روز تازه، فرصت تازه</small><h1 id="greet">سلام، قهرمان! ✨</h1></div><div class="actions"><button class="ibtn" onclick="toggleTheme()" id="themeToggle" aria-label="تغییر پوسته">🌙</button><button class="ibtn" onclick="tip()">ⓘ</button><button class="ibtn" onclick="go('profile')">🌼</button></div></header>
@@ -210,7 +286,19 @@ html[data-theme="dark"] .room-notice{background:#3b3020;color:#f2d89e;border-col
 
 <section class="view" id="page-tools"><div class="sectiontitle"><div><h2>جعبه ابزار یادگیری 🧠</h2><p>برای مدیریت تمرکز، انرژی و مرور.</p></div></div><div class="cols"><div class="card"><h3 style="font-size:13px">تایمر پومودورو 🍅</h3><div id="timer" style="font-size:38px;font-weight:900;text-align:center;margin:15px">۲۵:۰۰</div><div style="display:flex;gap:7px"><button class="btn" onclick="startTimer()">شروع</button><button class="btn alt" onclick="pauseTimer()">مکث</button><button class="btn ghost" onclick="resetTimer()">بازنشانی</button></div></div><div class="card"><h3 style="font-size:13px">یادداشت روزانه 📝</h3><textarea id="journal" style="width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:11px" placeholder="امروز از خودم راضی‌ام چون..."></textarea><button class="btn mt" onclick="saveJournal()">ذخیره یادداشت</button></div><div class="card"><h3 style="font-size:13px">حال امروزت چطوره؟ 🌈</h3><div style="display:flex;justify-content:space-around" id="moods"><button class="ibtn" onclick="setMood('😴')">😴</button><button class="ibtn" onclick="setMood('😐')">😐</button><button class="ibtn" onclick="setMood('🙂')">🙂</button><button class="ibtn" onclick="setMood('😄')">😄</button><button class="ibtn" onclick="setMood('🚀')">🚀</button></div><p id="moodText" class="muted" style="font-size:9px">حال خودت را ثبت کن.</p></div><div class="card"><h3 style="font-size:13px">تنفس آرام‌ساز 🌬️</h3><div id="breath" style="margin:15px auto;width:85px;height:85px;border-radius:50%;background:linear-gradient(135deg,#a18cff,#ff9bc8);display:grid;place-items:center;color:white">آماده‌ای؟</div><button class="btn alt" style="width:100%" onclick="breath()">شروع تمرین</button></div></div></section>
 
-<section class="view" id="page-profile"><div class="sectiontitle"><div><h2>پروفایل من 🌷</h2><p>فضای شخصی خودت را بساز.</p></div></div><div class="card"><div class="pair"><div class="avatar" id="profileEmoji" style="width:65px;height:65px;font-size:30px">🌼</div><div><b id="profileTitle">دانش‌آموز</b><small id="profileSub" class="muted">عضو باشگاه رشدینو</small></div></div><div class="formgrid mt"><div class="field"><label>نام نمایشی</label><input id="myName" placeholder="نام تو"></div><div class="field"><label>پایه تحصیلی</label><select id="grade"><option>دهم</option><option>یازدهم</option><option>دوازدهم</option><option>دانشجو</option><option>سایر</option></select></div><div class="field"><label>شکلک پروفایل</label><select id="emoji"><option>🌼</option><option>🐻</option><option>🦊</option><option>🐼</option><option>🌻</option><option>🐣</option></select></div><div class="field"><label>هدف هفتگی (ساعت)</label><input id="goal" type="number" min="1" max="100"></div><div class="field full"><label>شعار شخصی</label><input id="motto" placeholder="هر روز یک قدم جلوتر"></div></div><button class="btn mt" onclick="saveProfile()">ذخیره پروفایل</button></div></section>
+<section class="view" id="page-profile">
+<div class="sectiontitle"><div><h2>پروفایل من</h2><p>فضای شخصی خودت را با سلیقه خودت بساز.</p></div></div>
+<div class="profile-cover" id="profileCoverPreview"><div class="profile-cover-shine"></div><div class="profile-identity"><div class="profile-photo-frame" id="profilePhotoFrame"><div class="avatar profile-photo" id="profileEmoji">🌼</div><span class="profile-online-dot"></span></div><div class="profile-identity-text"><b id="profileTitle">دانش‌آموز</b><small id="profileSub">عضو باشگاه رشدینو</small><small id="profileBioPreview" class="profile-bio-preview"></small></div></div><div class="profile-cover-label">ROSHDINO MEMBER</div></div>
+<div class="card profile-editor-card">
+<div class="profile-editor-heading"><div><b>شخصی‌سازی پروفایل</b><small>عکس، کاور و هویت بصری خودت را انتخاب کن.</small></div><span class="tag">پروفایل من</span></div>
+<div class="profile-upload-grid">
+<div class="profile-upload-tile"><div class="profile-upload-icon">▧</div><b>عکس پروفایل</b><small>تصویر مربعی؛ ترجیحاً واضح و روشن</small><label class="btn alt" for="profilePhotoInput">انتخاب عکس</label><input class="hide" id="profilePhotoInput" type="file" accept="image/*"><button class="profile-text-button" type="button" onclick="removeProfilePhoto()">حذف عکس</button></div>
+<div class="profile-upload-tile"><div class="profile-upload-icon">▤</div><b>تصویر کاور</b><small>یک تصویر عریض برای بالای پروفایل</small><label class="btn alt" for="profileCoverInput">انتخاب کاور</label><input class="hide" id="profileCoverInput" type="file" accept="image/*"><button class="profile-text-button" type="button" onclick="removeProfileCover()">حذف کاور</button></div>
+</div>
+<div class="formgrid mt"><div class="field"><label>نام نمایشی</label><input id="myName" maxlength="32" placeholder="نام تو"></div><div class="field"><label>پایه تحصیلی</label><select id="grade"><option>دهم</option><option>یازدهم</option><option>دوازدهم</option><option>دانشجو</option><option>سایر</option></select></div><div class="field"><label>آواتار جایگزین عکس</label><select id="emoji"><option>🌼</option><option>🐻</option><option>🦊</option><option>🐼</option><option>🌻</option><option>🐣</option><option>🦋</option><option>🌙</option><option>🐺</option><option>🪐</option><option>🦉</option><option>🐉</option></select></div><div class="field"><label>هدف هفتگی (ساعت)</label><input id="goal" type="number" min="1" max="100"></div><div class="field full"><label>بیو کوتاه</label><textarea id="profileBio" maxlength="180" placeholder="چند کلمه درباره خودت و مسیرت بنویس..."></textarea></div><div class="field full"><label>شعار شخصی</label><input id="motto" maxlength="90" placeholder="هر روز یک قدم جلوتر"></div><div class="field"><label>رنگ اختصاصی پروفایل</label><input id="profileAccent" type="color" value="#8069e8" class="profile-color-input"></div><div class="field"><label>سبک قاب عکس</label><select id="profileFrame"><option value="glow">درخشان</option><option value="minimal">مینیمال</option><option value="orbit">مداری</option></select></div></div>
+<div class="profile-preview-note">پیش‌نمایش پروفایل با انتخاب‌هایت به‌روز می‌شود. عکس‌ها در این نسخه روی همین دستگاه ذخیره می‌شوند.</div>
+<button class="btn mt" onclick="saveProfile()">ذخیره تغییرات پروفایل</button>
+</div></section>
 
 <section class="view" id="page-settings"><div class="sectiontitle"><div><h2>تنظیمات و پشتیبان ⚙️</h2><p>از اطلاعاتت مراقبت کن.</p></div></div><div class="cols"><div class="card"><h3 style="font-size:13px">ظاهر رشدینو 🎨</h3><p class="muted" style="font-size:9px;line-height:2">حالت روشن یا تاریک را انتخاب کن؛ انتخابت روی همین دستگاه ذخیره می‌شود.</p><button class="btn alt" style="width:100%" onclick="toggleTheme()">🌗 تغییر حالت روشن / تاریک</button></div><div class="card"><h3 style="font-size:13px">داده‌ها و پشتیبان</h3><p class="muted" style="font-size:9px;line-height:2">برای جابه‌جایی اطلاعات بین دستگاه‌ها از فایل پشتیبان استفاده کن. این روش همگام‌سازی زنده نیست.</p><button class="btn" style="width:100%;margin:5px 0" onclick="exportData()">⬇️ دریافت نسخه پشتیبان</button><label class="btn alt" style="display:block;text-align:center;margin:5px 0">⬆️ بازیابی نسخه پشتیبان<input type="file" accept=".json" hidden onchange="importData(event)"></label><button class="btn ghost" style="width:100%;margin:5px 0" onclick="print()">🖨️ چاپ گزارش</button></div><div class="card"><h3 style="font-size:13px">اتصال آنلاین چنددستگاهی 🌐</h3><p class="muted" style="font-size:9px;line-height:2">این فایل مستقل است و اطلاعات را در حافظه همین مرورگر نگه می‌دارد. برای استفاده واقعی دو نفر از دو گوشی، باید سرویس پایگاه داده، احراز هویت، قوانین دسترسی و همگام‌سازی زنده راه‌اندازی شود. تا آن زمان، اتاق مشترک در حالت پیش‌نمایش محلی است.</p><span class="tag pink">وضعیت: ذخیره‌سازی محلی</span></div></div>
 <div class="card mt">
@@ -490,7 +578,7 @@ window.HamsirPlannerLibrary = {
 })();
 </script>
 
-</body></html>
+
 <!-- راهنمای داخلی و مرجع قابلیت‌ها -->
 <!-- راهنمای شروع: نام خودت را در پروفایل وارد کن، هدف هفتگی را واقع‌بینانه تعیین کن، سپس از برنامه‌ریزی فعالیت‌های هر روز را اضافه کن. برای هر فعالیت زمان هدف و اولویت انتخاب کن. بعد از پایان، زمان واقعی و کیفیت انجام را ثبت کن. -->
 <!-- قواعد ثبت عملکرد: تیک انجام‌شدن یعنی فعالیت را به پایان رسانده‌ای. گزارش نتیجه شامل زمان واقعی، کیفیت و یادداشت است. زمان واقعی را با زمان هدف اشتباه نگیر. اگر فعالیت نیمه‌تمام بود، در یادداشت توضیح بده. داده دقیق از عدد بزرگ ارزشمندتر است. -->
@@ -502,5 +590,79 @@ window.HamsirPlannerLibrary = {
 <!-- پومودورو: ۲۵ دقیقه تمرکز و ۵ دقیقه استراحت یک الگوی پیشنهادی است، نه قانون قطعی. برای تکالیف کوتاه یا بلند می‌توانی بازه‌ها را با شرایط خودت تطبیق بدهی. -->
 <!-- حریم خصوصی: این فایل از localStorage مرورگر استفاده می‌کند. داده‌ها به‌طور پیش‌فرض به سرور ارسال نمی‌شوند. پاک‌کردن داده‌های سایت، حالت ناشناس یا تغییر مرورگر ممکن است اطلاعات را از دسترس خارج کند. نسخه پشتیبان بگیر. -->
 <!-- اتصال آنلاین: برای راه‌اندازی چندکاربره واقعی به پایگاه داده، احراز هویت، سیاست‌های دسترسی، شناسه اتاق، همگام‌سازی بلادرنگ و اعتبارسنجی سمت سرور نیاز است. کلیدهای محرمانه را در HTML عمومی قرار نده. -->
-<script type="application/json" id="feature-catalog">["برنامه‌ریزی روزانه", "برنامه‌ریزی هفتگی", "افزودن فعالیت", "حذف یا ویرایش فعالیت", "اولویت‌بندی فعالیت‌ها", "زمان هدف", "زمان واقعی", "درصد موفقیت", "کیفیت انجام", "یادداشت موانع", "گزارش فعالیت", "نمودار مطالعه", "میانگین کیفیت", "مقایسه هدف هفتگی", "تحلیل موضوعی", "پروفایل شخصی", "پایه تحصیلی", "شعار شخصی", "اتاق چندعضوی (پیش‌نمایش محلی)", "کد دعوت اتاق (پیش‌نمایش محلی)", "نمایش آمار اعضا", "برنامه هفتگی اعضا", "گزارش روزانه تصویری خصوصی", "مشاهده برنامه هم‌مسیر", "بازخورد حمایتی", "امتیاز رشد", "نشان‌های افتخار", "مأموریت روزانه", "مأموریت هفتگی", "جدول امتیاز", "تایمر پومودورو", "یادداشت روزانه", "ثبت حال روز", "تمرین تنفس", "پشتیبان JSON", "بازیابی پشتیبان", "چاپ گزارش", "ذخیره محلی", "رابط واکنش‌گرا", "پس‌زمینه متحرک", "المان‌های نقاشی‌شده", "رنگ‌بندی پاستلی", "کارت‌های شناور", "نشانگر پیشرفت", "افکت موفقیت", "ناوبری چندبخشی", "فرم‌های اعتبارسنجی پایه", "طراحی راست‌به‌چپ", "فونت فارسی", "نمای موبایل", "نمای دسکتاپ", "راهنمای شروع", "راهنمای حریم خصوصی"]</script>
+<script type="application/json" id="feature-catalog">["برنامه‌ریزی روزانه", "برنامه‌ریزی هفتگی", "افزودن فعالیت", "حذف یا ویرایش فعالیت", "اولویت‌بندی فعالیت‌ها", "زمان هدف", "زمان واقعی", "درصد موفقیت", "کیفیت انجام", "یادداشت موانع", "گزارش فعالیت", "نمودار مطالعه", "میانگین کیفیت", "مقایسه هدف هفتگی", "تحلیل موضوعی", "پروفایل شخصی", "پایه تحصیلی", "شعار شخصی", "اتاق چندعضوی (پیش‌نمایش محلی)", "کد دعوت اتاق (پیش‌نمایش محلی)", "نمایش آمار اعضا", "برنامه هفتگی اعضا", "گزارش روزانه تصویری خصوصی", "مشاهده برنامه هم‌مسیر", "بازخورد حمایتی", "امتیاز رشد", "نشان‌های افتخار", "مأموریت روزانه", "مأموریت هفتگی", "جدول امتیاز", "تایمر پومودورو", "یادداشت روزانه", "ثبت حال روز", "تمرین تنفس", "پشتیبان JSON", "بازیابی پشتیبان", "چاپ گزارش", "ذخیره محلی", "رابط واکنش‌گرا", "پس‌زمینه متحرک", "افکت‌های فضایی و سه‌بعدی", "رنگ‌بندی پاستلی", "کارت‌های شناور", "نشانگر پیشرفت", "افکت موفقیت", "ناوبری چندبخشی", "فرم‌های اعتبارسنجی پایه", "طراحی راست‌به‌چپ", "فونت فارسی", "نمای موبایل", "نمای دسکتاپ", "راهنمای شروع", "راهنمای حریم خصوصی"]</script>
 <script type="application/json" id="coach-tips">["برای شروع، سه فعالیت مهم امروز را ثبت کن.", "برای هر فعالیت، زمان واقعی را پس از پایان وارد کن.", "در صورت انجام ناقص، درصد کیفیت را واقع‌بینانه تعیین کن.", "یادداشت کن که چه چیزی تمرکزت را مختل کرد.", "هدف هفتگی را بر اساس زمان آزاد واقعی تعیین کن.", "در پایان هفته، نمودارها را مرور کن و برنامه را اصلاح کن.", "با دوستت هدف‌های قابل مقایسه اما شخصی تعیین کن.", "به پیشرفت دوستت واکنش مثبت نشان بده.", "قبل از پاک‌کردن داده مرورگر، نسخه پشتیبان بگیر."]</script>
+<script id="roshdino-profile-customizer">
+/* پروفایل شخصی: فشرده‌سازی عکس پیش از ذخیره در localStorage */
+(function(){
+ const $p=id=>document.getElementById(id);
+ function compressImage(file,maxW,maxH,quality){
+  return new Promise((resolve,reject)=>{
+   if(!file||!file.type||!file.type.startsWith('image/'))return reject(new Error('فایل تصویر معتبر نیست.'));
+   const reader=new FileReader();reader.onerror=()=>reject(new Error('خواندن تصویر ناموفق بود.'));
+   reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('تصویر باز نشد.'));img.onload=()=>{
+    const scale=Math.min(1,maxW/img.width,maxH/img.height),w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));
+    const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,w,h);resolve(canvas.toDataURL('image/jpeg',quality));
+   };img.src=reader.result;};reader.readAsDataURL(file);
+  });
+ }
+ function paintProfile(){
+  const p=S.profile||{};const avatar=$p('profileEmoji'),side=$p('sideEmoji'),cover=$p('profileCoverPreview'),frame=$p('profilePhotoFrame');
+  if(avatar){avatar.textContent=p.photo?'':(p.emoji||'🌼');avatar.style.backgroundImage=p.photo?`url("${p.photo}")`:'';avatar.style.backgroundColor=p.photo?'transparent':'';}
+  if(side){side.textContent=p.photo?'':(p.emoji||'🌼');side.style.backgroundImage=p.photo?`url("${p.photo}")`:'';side.style.backgroundSize='cover';side.style.backgroundPosition='center';}
+  if(cover){cover.style.backgroundImage=p.cover?`url("${p.cover}")`:`linear-gradient(115deg,${p.accent||'#5141a7'},${p.accent||'#8069e8'} 55%,#f18dbb)`;if(p.accent)cover.style.backgroundColor=p.accent;}
+  if(frame){frame.dataset.frame=p.frame||'glow';}
+  if($p('profileBio'))$p('profileBio').value=p.bio||'';if($p('profileBioPreview'))$p('profileBioPreview').textContent=p.bio||'';
+  if($p('profileAccent'))$p('profileAccent').value=p.accent||'#8069e8';
+  if($p('profileFrame'))$p('profileFrame').value=p.frame||'glow';
+ }
+ const originalRenderProfile=window.renderProfile;
+ window.renderProfile=function(){if(typeof originalRenderProfile==='function')originalRenderProfile();paintProfile()};
+ window.saveProfile=function(){
+  S.profile=S.profile||{};S.profile.name=$p('myName').value.trim()||'دانش‌آموز';S.profile.grade=$p('grade').value;S.profile.emoji=$p('emoji').value;S.profile.goal=Math.max(1,Math.min(100,+$p('goal').value||20));S.profile.motto=$p('motto').value.trim();S.profile.bio=$p('profileBio').value.trim();S.profile.accent=$p('profileAccent').value||'#8069e8';S.profile.frame=$p('profileFrame').value||'glow';
+  persist();paintProfile();toast('پروفایل شخصی‌ات ذخیره شد ✨');
+ };
+ window.removeProfilePhoto=function(){S.profile.photo='';persist();paintProfile();toast('عکس پروفایل حذف شد.')};
+ window.removeProfileCover=function(){S.profile.cover='';persist();paintProfile();toast('کاور پروفایل حذف شد.')};
+ async function attach(inputId,field,maxW,maxH,quality){const input=$p(inputId);if(!input)return;input.addEventListener('change',async()=>{const f=input.files&&input.files[0];if(!f)return;if(f.size>12*1024*1024){toast('حجم تصویر باید کمتر از ۱۲ مگابایت باشد.');input.value='';return;}try{const data=await compressImage(f,maxW,maxH,quality);S.profile[field]=data;persist();paintProfile();toast(field==='photo'?'عکس پروفایل ثبت شد.':'تصویر کاور ثبت شد.')}catch(e){toast(e.message||'پردازش تصویر انجام نشد.')}finally{input.value=''}})}
+ document.addEventListener('DOMContentLoaded',()=>{attach('profilePhotoInput','photo',360,360,.78);attach('profileCoverInput','cover',1200,480,.72);['profileAccent','profileFrame'].forEach(id=>{const el=$p(id);if(el)el.addEventListener('input',()=>{if(id==='profileAccent'){$p('profileCoverPreview').style.backgroundImage=`linear-gradient(115deg,${el.value},${el.value} 55%,#f18dbb)`;$p('profileCoverPreview').style.backgroundColor=el.value}else{$p('profilePhotoFrame').dataset.frame=el.value}})});paintProfile()});
+})();
+</script>
+<script id="roshdino-cinematic-engine">
+(()=>{
+ if(window.__ROSHDINO_MOTION__)return;window.__ROSHDINO_MOTION__=true;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const symbols=['✦','✧','✿','❋','♡','✺','⋆','✵'];
+ function burst(x,y,count=18){
+  if(reduce)return;
+  for(let i=0;i<count;i++){
+   const p=document.createElement('i');p.className='rd-particle';p.textContent=symbols[Math.random()*symbols.length|0];
+   const a=Math.random()*Math.PI*2,d=55+Math.random()*180;
+   p.style.setProperty('--x',x+'px');p.style.setProperty('--y',y+'px');
+   p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d-35+'px');
+   p.style.setProperty('--s',8+Math.random()*20+'px');p.style.setProperty('--d',1+Math.random()*.9+'s');
+   p.style.setProperty('--rot',(Math.random()*600-300)+'deg');document.body.appendChild(p);setTimeout(()=>p.remove(),2100);
+  }
+ }
+ window.roshdinoMagic=()=>burst(innerWidth*.5,innerHeight*.42,42);
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button,.btn,.link,.ibtn,.check');
+  if(!b||reduce)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('i');s.className='rd-ripple';
+  const size=Math.max(r.width,r.height)*.55;s.style.width=s.style.height=size+'px';
+  s.style.left=(e.clientX-r.left-size/2)+'px';s.style.top=(e.clientY-r.top-size/2)+'px';b.appendChild(s);setTimeout(()=>s.remove(),700);
+  if(b.classList.contains('check'))burst(e.clientX,e.clientY,12);
+ });
+ const glow=document.getElementById('rd-cursor-glow');
+ if(glow&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+ }
+ const oldCelebrate=window.celebrate;
+ window.celebrate=function(){if(typeof oldCelebrate==='function')oldCelebrate();burst(innerWidth*.5,innerHeight*.38,48);const f=document.createElement('div');f.className='rd-toast-flare';document.body.appendChild(f);setTimeout(()=>f.remove(),750)};
+ const oldGo=window.go;
+ if(typeof oldGo==='function')window.go=function(n){oldGo(n);if(!reduce){const v=document.getElementById('page-'+n);if(v){v.animate([{filter:'blur(5px)',transform:'translateY(12px)',opacity:.5},{filter:'blur(0)',transform:'translateY(0)',opacity:1}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)'});}}};
+ // بازپخش افکت ورود بدون تغییر اطلاعات یا کلید ذخیره‌سازی
+ if(!reduce){document.querySelectorAll('.stat,.hero,.card').forEach((el,i)=>{el.style.animationDelay=Math.min(i*45,360)+'ms'});setTimeout(()=>burst(innerWidth*.5,Math.min(innerHeight*.32,260),22),500)}
+})();
+</script>
+</body></html>
