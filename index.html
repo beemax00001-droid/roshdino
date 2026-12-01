@@ -287,17 +287,41 @@ html[data-theme="dark"] .profile-preview-note{background:#2a2340;border-color:#4
 <section class="view" id="page-tools"><div class="sectiontitle"><div><h2>جعبه ابزار یادگیری 🧠</h2><p>برای مدیریت تمرکز، انرژی و مرور.</p></div></div><div class="cols"><div class="card"><h3 style="font-size:13px">تایمر پومودورو 🍅</h3><div id="timer" style="font-size:38px;font-weight:900;text-align:center;margin:15px">۲۵:۰۰</div><div style="display:flex;gap:7px"><button class="btn" onclick="startTimer()">شروع</button><button class="btn alt" onclick="pauseTimer()">مکث</button><button class="btn ghost" onclick="resetTimer()">بازنشانی</button></div></div><div class="card"><h3 style="font-size:13px">یادداشت روزانه 📝</h3><textarea id="journal" style="width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:11px" placeholder="امروز از خودم راضی‌ام چون..."></textarea><button class="btn mt" onclick="saveJournal()">ذخیره یادداشت</button></div><div class="card"><h3 style="font-size:13px">حال امروزت چطوره؟ 🌈</h3><div style="display:flex;justify-content:space-around" id="moods"><button class="ibtn" onclick="setMood('😴')">😴</button><button class="ibtn" onclick="setMood('😐')">😐</button><button class="ibtn" onclick="setMood('🙂')">🙂</button><button class="ibtn" onclick="setMood('😄')">😄</button><button class="ibtn" onclick="setMood('🚀')">🚀</button></div><p id="moodText" class="muted" style="font-size:9px">حال خودت را ثبت کن.</p></div><div class="card"><h3 style="font-size:13px">تنفس آرام‌ساز 🌬️</h3><div id="breath" style="margin:15px auto;width:85px;height:85px;border-radius:50%;background:linear-gradient(135deg,#a18cff,#ff9bc8);display:grid;place-items:center;color:white">آماده‌ای؟</div><button class="btn alt" style="width:100%" onclick="breath()">شروع تمرین</button></div></div></section>
 
 <section class="view" id="page-profile">
-<div class="sectiontitle"><div><h2>پروفایل من</h2><p>فضای شخصی خودت را با سلیقه خودت بساز.</p></div></div>
-<div class="profile-cover" id="profileCoverPreview"><div class="profile-cover-shine"></div><div class="profile-identity"><div class="profile-photo-frame" id="profilePhotoFrame"><div class="avatar profile-photo" id="profileEmoji">🌼</div><span class="profile-online-dot"></span></div><div class="profile-identity-text"><b id="profileTitle">دانش‌آموز</b><small id="profileSub">عضو باشگاه رشدینو</small><small id="profileBioPreview" class="profile-bio-preview"></small></div></div><div class="profile-cover-label">ROSHDINO MEMBER</div></div>
-<div class="card profile-editor-card">
-<div class="profile-editor-heading"><div><b>شخصی‌سازی پروفایل</b><small>عکس، کاور و هویت بصری خودت را انتخاب کن.</small></div><span class="tag">پروفایل من</span></div>
-<div class="profile-upload-grid">
-<div class="profile-upload-tile"><div class="profile-upload-icon">▧</div><b>عکس پروفایل</b><small>تصویر مربعی؛ ترجیحاً واضح و روشن</small><label class="btn alt" for="profilePhotoInput">انتخاب عکس</label><input class="hide" id="profilePhotoInput" type="file" accept="image/*"><button class="profile-text-button" type="button" onclick="removeProfilePhoto()">حذف عکس</button></div>
-<div class="profile-upload-tile"><div class="profile-upload-icon">▤</div><b>تصویر کاور</b><small>یک تصویر عریض برای بالای پروفایل</small><label class="btn alt" for="profileCoverInput">انتخاب کاور</label><input class="hide" id="profileCoverInput" type="file" accept="image/*"><button class="profile-text-button" type="button" onclick="removeProfileCover()">حذف کاور</button></div>
-</div>
-<div class="formgrid mt"><div class="field"><label>نام نمایشی</label><input id="myName" maxlength="32" placeholder="نام تو"></div><div class="field"><label>پایه تحصیلی</label><select id="grade"><option>دهم</option><option>یازدهم</option><option>دوازدهم</option><option>دانشجو</option><option>سایر</option></select></div><div class="field"><label>آواتار جایگزین عکس</label><select id="emoji"><option>🌼</option><option>🐻</option><option>🦊</option><option>🐼</option><option>🌻</option><option>🐣</option><option>🦋</option><option>🌙</option><option>🐺</option><option>🪐</option><option>🦉</option><option>🐉</option></select></div><div class="field"><label>هدف هفتگی (ساعت)</label><input id="goal" type="number" min="1" max="100"></div><div class="field full"><label>بیو کوتاه</label><textarea id="profileBio" maxlength="180" placeholder="چند کلمه درباره خودت و مسیرت بنویس..."></textarea></div><div class="field full"><label>شعار شخصی</label><input id="motto" maxlength="90" placeholder="هر روز یک قدم جلوتر"></div><div class="field"><label>رنگ اختصاصی پروفایل</label><input id="profileAccent" type="color" value="#8069e8" class="profile-color-input"></div><div class="field"><label>سبک قاب عکس</label><select id="profileFrame"><option value="glow">درخشان</option><option value="minimal">مینیمال</option><option value="orbit">مداری</option></select></div></div>
-<div class="profile-preview-note">پیش‌نمایش پروفایل با انتخاب‌هایت به‌روز می‌شود. عکس‌ها در این نسخه روی همین دستگاه ذخیره می‌شوند.</div>
-<button class="btn mt" onclick="saveProfile()">ذخیره تغییرات پروفایل</button>
+<div class="sectiontitle"><div><h2>فضای شخصی من</h2><p>پروفایل، مسیر و هویت بصری رشدت را مدیریت کن.</p></div></div>
+<div class="profile-studio">
+  <div class="profile-cover profile-cover-v3" id="profileCoverPreview">
+    <svg class="profile-art" viewBox="0 0 760 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-20 210 C100 80 170 260 290 130 S500 10 780 110" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="2"/>
+      <path d="M-30 240 C120 120 190 290 330 170 S560 45 790 150" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+      <circle cx="600" cy="58" r="44" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.5"/>
+      <circle cx="600" cy="58" r="58" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+      <path d="M520 198 q28 -38 56 0 q28 38 56 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+      <path d="M80 55 l10 22 22 10 -22 10 -10 22 -10 -22 -22 -10 22 -10z" fill="rgba(255,255,255,.24)"/>
+    </svg>
+    <div class="profile-cover-shine"></div>
+    <div class="profile-cover-caption"><span>ROSHDINO / PERSONAL SPACE</span><small>هر روز، یک قدم جلوتر</small></div>
+  </div>
+  <div class="profile-identity-v3">
+    <div class="profile-photo-frame" id="profilePhotoFrame">
+      <div class="avatar profile-photo profile-photo-v3" id="profileEmoji" aria-label="تصویر پروفایل">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 C30 12 16 28 16 49 C16 70 31 88 50 88 C69 88 84 70 84 49 C84 28 70 12 50 12Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 60 C38 46 62 46 70 60 M37 39 q4 -6 8 0 M55 39 q4 -6 8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M42 70 q8 7 16 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><span class="profile-online-dot"></span>
+    </div>
+    <div class="profile-identity-text"><b id="profileTitle">دانش‌آموز</b><small id="profileSub">عضو باشگاه رشدینو</small><small id="profileBioPreview" class="profile-bio-preview"></small></div>
+    <span class="profile-member-mark">MEMBER</span>
+  </div>
+  <div class="profile-editor-card profile-editor-v3">
+    <div class="profile-editor-heading"><div><b>شناسنامه رشد من</b><small>اطلاعات و ظاهر فضای شخصی‌ات را تنظیم کن.</small></div><span class="profile-heading-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 48 C20 15 42 10 52 15 C48 36 34 51 12 48Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 48 Q30 34 49 17 M25 39 Q23 28 19 24 M34 31 Q42 31 46 35" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+    <div class="profile-upload-grid">
+      <div class="profile-upload-tile"><div class="profile-upload-illustration"><svg viewBox="0 0 72 62"><rect x="12" y="7" width="48" height="48" rx="13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="36" cy="25" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 48 Q36 30 51 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><b>تصویر پرتره</b><small>یک عکس مربعی برای هویت شخصی‌ات</small><label class="btn alt" for="profilePhotoInput">انتخاب تصویر</label><input class="hide" id="profilePhotoInput" type="file" accept="image/*"><button class="profile-text-button" type="button" onclick="removeProfilePhoto()">حذف تصویر</button></div>
+      <div class="profile-upload-tile"><div class="profile-upload-illustration"><svg viewBox="0 0 72 62"><rect x="6" y="10" width="60" height="42" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 43 L28 28 L38 37 L47 27 L60 43" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="48" cy="20" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><b>تصویر کاور</b><small>یک قاب عریض برای بالای پروفایل</small><label class="btn alt" for="profileCoverInput">انتخاب کاور</label><input class="hide" id="profileCoverInput" type="file" accept="image/*"><button class="profile-text-button" type="button" onclick="removeProfileCover()">حذف کاور</button></div>
+    </div>
+    <div class="profile-form-section"><div class="profile-form-title">اطلاعات پایه</div>
+      <div class="formgrid"><div class="field"><label>نام نمایشی</label><input id="myName" maxlength="32" placeholder="نام تو"></div><div class="field"><label>پایه تحصیلی</label><select id="grade"><option>دهم</option><option>یازدهم</option><option>دوازدهم</option><option>دانشجو</option><option>سایر</option></select></div><div class="field"><label>هدف هفتگی (ساعت)</label><input id="goal" type="number" min="1" max="100"></div><div class="field"><label>رنگ امضای پروفایل</label><input id="profileAccent" type="color" value="#8069e8" class="profile-color-input"></div><div class="field full"><label>بیو کوتاه</label><textarea id="profileBio" maxlength="180" placeholder="چند کلمه درباره خودت و مسیرت بنویس..."></textarea></div><div class="field full"><label>شعار شخصی</label><input id="motto" maxlength="90" placeholder="هر روز یک قدم جلوتر"></div><div class="field full"><label>سبک قاب تصویر</label><select id="profileFrame"><option value="glow">هاله نرم</option><option value="minimal">خطی و مینیمال</option><option value="orbit">مدار هنری</option></select></div></div>
+    </div>
+    <div class="profile-preview-note"><span class="profile-note-mark"></span> عکس‌ها در این نسخه روی همین دستگاه ذخیره می‌شوند؛ برای نمایش در دستگاه‌های دیگر به ذخیره‌سازی آنلاین نیاز داریم.</div>
+    <button class="btn profile-save-v3" onclick="saveProfile()">ذخیره تغییرات پروفایل</button>
+  </div>
 </div></section>
 
 <section class="view" id="page-settings"><div class="sectiontitle"><div><h2>تنظیمات رشدینو ⚙️</h2><p>از اطلاعاتت مراقبت کن.</p></div></div><div class="cols"><div class="card"><h3 style="font-size:13px">ظاهر رشدینو 🎨</h3><p class="muted" style="font-size:9px;line-height:2">حالت روشن یا تاریک را انتخاب کن؛ انتخابت روی همین دستگاه ذخیره می‌شود.</p><button class="btn alt" style="width:100%" onclick="toggleTheme()">🌗 تغییر حالت روشن / تاریک</button></div><div class="card"><h3 style="font-size:13px">اتصال آنلاین چنددستگاهی 🌐</h3><p class="muted" style="font-size:9px;line-height:2">این فایل مستقل است و اطلاعات را در حافظه همین مرورگر نگه می‌دارد. برای استفاده واقعی دو نفر از دو گوشی، باید سرویس پایگاه داده، احراز هویت، قوانین دسترسی و همگام‌سازی زنده راه‌اندازی شود. تا آن زمان، اتاق مشترک در حالت پیش‌نمایش محلی است.</p><span class="tag pink">وضعیت: ذخیره‌سازی محلی</span></div></div>
@@ -450,8 +474,8 @@ function downloadDailyReport(){const canvas=buildDailyReportCanvas();const a=doc
 function sendDailyReport(){downloadDailyReport();toast('تصویر گزارش ساخته شد؛ ارسال خودکار به تلگرام بعد از اتصال امن بات فعال می‌شود.')}
 function renderAnalytics(){let m=minutes(),q=S.logs.length?Math.round(S.logs.reduce((s,l)=>s+l.quality,0)/S.logs.length):0,d=S.tasks.filter(t=>t.done).length,g=(+S.profile.goal||20)*60,p=Math.min(100,Math.round(m/g*100));$('totalMinutes').textContent=fa(m);$('avgQuality').textContent=fa(q)+'٪';$('doneCount').textContent=fa(d);$('goalProgress').textContent=fa(p)+'٪';$('goalHours').textContent=fa(S.profile.goal);$('actualHours').textContent=(m/60).toFixed(1);$('goalPct').textContent=fa(p)+'٪';$('goalBar').style.width=p+'%';$('analysisText').textContent=p>=100?'به هدف هفتگی رسیدی! عالیه.':'برای رسیدن به هدف، '+fa(g-m)+' دقیقه دیگر نیاز داری.';let vals=DAYS.map((_,i)=>S.tasks.filter(t=>t.day===i).reduce((s,t)=>s+(t.minutes||0),0)),max=Math.max(60,...vals);$('chart').innerHTML=vals.map((v,i)=>`<div class="barcol"><b>${fa(v)}</b><i style="--h:${Math.max(4,v/max*75)}%"></i><small>${DAYS[i].slice(0,3)}</small></div>`).join('');let subjects={};S.logs.forEach(l=>(subjects[l.subject||'عمومی']??=[]).push(l.quality));let e=Object.entries(subjects);$('subjects').className=e.length?'':'empty';$('subjects').innerHTML=e.length?e.map(([s,a])=>`<div class="planrow"><div><b>${esc(s)}</b><small>${fa(a.length)} گزارش</small></div><span class="tag blue">میانگین ${fa(Math.round(a.reduce((x,y)=>x+y,0)/a.length))}٪</span></div>`).join(''):'با ثبت چند گزارش، تحلیل درس‌ها نمایش داده می‌شود.'}
 function renderChallenge(){let badges=[['🌱','شروع','حداقل یک گزارش',S.logs.length>0],['🔥','پیوسته','سه روز تلاش',S.streak>=3],['💎','کیفیت','میانگین کیفیت ۸۰٪',S.logs.length>0&&S.logs.reduce((s,l)=>s+l.quality,0)/S.logs.length>=80],['📚','پرتلاش','۵۰۰ دقیقه مطالعه',minutes()>=500],['🏅','برنامه‌ریز','۵ فعالیت بساز',S.tasks.length>=5],['🌈','خودآگاه','ثبت حال امروز',!!S.mood],['📝','یادداشت‌نویس','ثبت یادداشت',!!S.journal],['🚀','هدف‌جو','رسیدن به هدف هفتگی',minutes()>=(S.profile.goal||20)*60]];$('badges').innerHTML=badges.map(b=>`<div class="medal" style="opacity:${b[3]?1:.4}"><i>${b[0]}</i><b>${b[1]}</b><small>${b[3]?'باز شده':b[2]}</small></div>`).join('');$('leaderboard').innerHTML=`<div class="leader"><b>۱</b><div class="avatar">${S.profile.emoji}</div><div><b>${esc(S.profile.name)}</b><small>امتیاز شخصی</small></div><span class="score">${fa(S.points)} ⭐</span></div><div class="leader"><b>۲</b><div class="avatar">${S.friend.emoji}</div><div><b>${esc(S.friend.name||'دوستت')}</b><small>هم‌مسیر</small></div><span class="score">${fa(S.friend.points||0)} ⭐</span></div>`;$('quests').innerHTML=[['یک فعالیت کامل کن',S.tasks.some(t=>t.done)],['یک گزارش بنویس',S.logs.length>0],['حال امروز را ثبت کن',!!S.mood],['یادداشت روزانه بنویس',!!S.journal]].map((x,i)=>`<div class="task ${x[1]?'done':''}"><span class="check">${x[1]?'✓':''}</span><div><b>${x[0]}</b><small>مأموریت ${fa(i+1)}</small></div><span class="tag">${x[1]?'انجام شد':'+۱۰ امتیاز'}</span></div>`).join('')}
-function saveProfile(){S.profile.name=$('myName').value.trim()||'دانش‌آموز';S.profile.grade=$('grade').value;S.profile.emoji=$('emoji').value;S.profile.goal=+$('goal').value||20;S.profile.motto=$('motto').value;persist();toast('پروفایل ذخیره شد')}
-function renderProfile(){let p=S.profile;$('sideName').textContent=p.name;$('sideEmoji').textContent=p.emoji;$('profileEmoji').textContent=p.emoji;$('profileTitle').textContent=p.name;$('profileSub').textContent=p.grade+' · '+p.motto;$('myName').value=p.name;$('grade').value=p.grade;$('emoji').value=p.emoji;$('goal').value=p.goal;$('motto').value=p.motto}
+function saveProfile(){S.profile.name=$('myName').value.trim()||'دانش‌آموز';S.profile.grade=$('grade').value;S.profile.emoji='';S.profile.goal=+$('goal').value||20;S.profile.motto=$('motto').value;persist();toast('پروفایل ذخیره شد')}
+function renderProfile(){let p=S.profile;$('sideName').textContent=p.name;if($('sideEmoji'))$('sideEmoji').innerHTML='';if($('profileEmoji'))$('profileEmoji').innerHTML='';$('profileTitle').textContent=p.name;$('profileSub').textContent=p.grade+' · '+p.motto;$('myName').value=p.name;$('grade').value=p.grade;if($('emoji'))$('emoji').value=p.emoji||'';$('goal').value=p.goal;$('motto').value=p.motto}
 function renderHome(){
  let m=minutes();$('hours').textContent=(m/60).toFixed(1)+' ساعت';$('success').textContent=fa(pct())+'٪';$('streak').textContent=fa(S.streak)+' روز';$('points').textContent=fa(S.points);
  const members=S.room?.members||[],stats=members.map(x=>x.isOwner?{minutes:ownerMinutesToday(),percent:ownerProgress()}:{minutes:+x.minutes||0,percent:+x.percent||0});
@@ -648,8 +672,8 @@ window.HamsirPlannerLibrary = {
  }
  function paintProfile(){
   const p=S.profile||{};const avatar=$p('profileEmoji'),side=$p('sideEmoji'),cover=$p('profileCoverPreview'),frame=$p('profilePhotoFrame');
-  if(avatar){avatar.textContent=p.photo?'':(p.emoji||'🌼');avatar.style.backgroundImage=p.photo?`url("${p.photo}")`:'';avatar.style.backgroundColor=p.photo?'transparent':'';}
-  if(side){side.textContent=p.photo?'':(p.emoji||'🌼');side.style.backgroundImage=p.photo?`url("${p.photo}")`:'';side.style.backgroundSize='cover';side.style.backgroundPosition='center';}
+  if(avatar){avatar.innerHTML=p.photo?'':`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 C30 12 16 28 16 49 C16 70 31 88 50 88 C69 88 84 70 84 49 C84 28 70 12 50 12Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 60 C38 46 62 46 70 60 M37 39 q4 -6 8 0 M55 39 q4 -6 8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M42 70 q8 7 16 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`;avatar.style.backgroundImage=p.photo?`url("${p.photo}")`:'';avatar.style.backgroundColor=p.photo?'transparent':'';}
+  if(side){side.innerHTML=p.photo?'':`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 C30 12 16 28 16 49 C16 70 31 88 50 88 C69 88 84 70 84 49 C84 28 70 12 50 12Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 60 C38 46 62 46 70 60 M37 39 q4 -6 8 0 M55 39 q4 -6 8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M42 70 q8 7 16 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`;side.style.backgroundImage=p.photo?`url("${p.photo}")`:'';side.style.backgroundSize='cover';side.style.backgroundPosition='center';}
   if(cover){cover.style.backgroundImage=p.cover?`url("${p.cover}")`:`linear-gradient(115deg,${p.accent||'#5141a7'},${p.accent||'#8069e8'} 55%,#f18dbb)`;if(p.accent)cover.style.backgroundColor=p.accent;}
   if(frame){frame.dataset.frame=p.frame||'glow';}
   if($p('profileBio'))$p('profileBio').value=p.bio||'';if($p('profileBioPreview'))$p('profileBioPreview').textContent=p.bio||'';
@@ -659,7 +683,7 @@ window.HamsirPlannerLibrary = {
  const originalRenderProfile=window.renderProfile;
  window.renderProfile=function(){if(typeof originalRenderProfile==='function')originalRenderProfile();paintProfile()};
  window.saveProfile=function(){
-  S.profile=S.profile||{};S.profile.name=$p('myName').value.trim()||'دانش‌آموز';S.profile.grade=$p('grade').value;S.profile.emoji=$p('emoji').value;S.profile.goal=Math.max(1,Math.min(100,+$p('goal').value||20));S.profile.motto=$p('motto').value.trim();S.profile.bio=$p('profileBio').value.trim();S.profile.accent=$p('profileAccent').value||'#8069e8';S.profile.frame=$p('profileFrame').value||'glow';
+  S.profile=S.profile||{};S.profile.name=$p('myName').value.trim()||'دانش‌آموز';S.profile.grade=$p('grade').value;S.profile.emoji='';S.profile.goal=Math.max(1,Math.min(100,+$p('goal').value||20));S.profile.motto=$p('motto').value.trim();S.profile.bio=$p('profileBio').value.trim();S.profile.accent=$p('profileAccent').value||'#8069e8';S.profile.frame=$p('profileFrame').value||'glow';
   persist();paintProfile();toast('پروفایل شخصی‌ات ذخیره شد ✨');
  };
  window.removeProfilePhoto=function(){S.profile.photo='';persist();paintProfile();toast('عکس پروفایل حذف شد.')};
@@ -778,5 +802,75 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(dot)dot.className='rd-status-dot';
 });
 </script>
+
+
+<style id="roshdino-profile-redesign-v4">
+/* پروفایل بازطراحی‌شده: ساختار مستقل، بدون هم‌پوشانی کارت و کاور */
+.profile-studio{max-width:980px;margin:0 auto 30px}
+.profile-cover-v3{height:245px;margin:0;border-radius:26px 26px 12px 12px;box-shadow:none;background:linear-gradient(120deg,#4c3a9c,#7765cf 48%,#bd78b6 100%);isolation:isolate}
+.profile-cover-v3:before{width:420px;height:420px;left:-100px;top:-260px;box-shadow:0 0 0 30px #ffffff10,0 0 0 65px #ffffff08}
+.profile-cover-v3:after{width:220px;height:220px;right:9%;left:auto;top:20px;box-shadow:0 0 0 22px #ffffff0a,0 0 0 48px #ffffff07}
+.profile-art{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.profile-cover-caption{position:absolute;left:25px;bottom:22px;display:grid;gap:6px;color:#fff;z-index:2}
+.profile-cover-caption span{font-size:9px;letter-spacing:2.5px;font-weight:800;opacity:.72}
+.profile-cover-caption small{font-size:12px;opacity:.88}
+.profile-identity-v3{position:relative;display:flex;align-items:center;gap:17px;margin:-1px 0 0;padding:24px 28px;background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px 12px 22px 22px;box-shadow:var(--shadow);z-index:2}
+.profile-photo-frame{flex:0 0 auto;width:104px;height:104px;border-radius:31px;padding:5px;background:linear-gradient(145deg,#fff,#b9a6f2,#eaa8ca);box-shadow:0 9px 24px #30205224}
+.profile-photo-v3{width:100%;height:100%;display:grid;place-items:center;border-radius:25px;background:linear-gradient(145deg,#eee9ff,#f9e9f1);color:#7663b9;border:2px solid #fff;overflow:hidden}
+.profile-photo-v3 svg{width:67%;height:67%;stroke:currentColor}
+.profile-photo-v3[style*="background-image"] svg{display:none}
+.profile-identity-text{min-width:0;color:var(--ink);text-shadow:none;padding:0}
+.profile-identity-text b{font-size:21px;line-height:1.6}
+.profile-identity-text small{font-size:11px;color:var(--muted);opacity:1}
+.profile-identity-text .profile-bio-preview{max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.8}
+.profile-member-mark{margin-right:auto;align-self:flex-start;border:1px solid var(--line);border-radius:30px;padding:7px 12px;font-size:8px;letter-spacing:2px;color:var(--muted)}
+.profile-editor-v3{margin-top:16px;padding:24px;border-radius:22px}
+.profile-editor-heading{align-items:center;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.profile-editor-heading b{font-size:17px}.profile-editor-heading small{font-size:10px}
+.profile-heading-art{width:52px;height:52px;border-radius:16px;background:#f1edff;color:#7a68c6;display:grid;place-items:center;padding:8px}
+.profile-heading-art svg{width:100%;height:100%}
+.profile-upload-grid{gap:14px}
+.profile-upload-tile{padding:18px;border-radius:18px;background:linear-gradient(145deg,#fff,#faf8ff);grid-template-columns:58px 1fr;grid-template-rows:auto auto auto;align-items:center;column-gap:13px}
+.profile-upload-illustration{grid-row:1/4;width:58px;height:58px;border-radius:17px;background:#f0ecff;color:#7866c4;display:grid;place-items:center;padding:8px}
+.profile-upload-illustration svg{width:100%;height:100%}
+.profile-upload-tile b{font-size:12px}.profile-upload-tile small{min-height:0;font-size:9px}
+.profile-upload-tile .btn{justify-self:start;margin-top:4px}
+.profile-text-button{justify-self:start}
+.profile-form-section{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.profile-form-title{font-size:12px;font-weight:900;margin-bottom:12px;color:var(--ink)}
+.profile-form-section .formgrid{gap:12px}
+.profile-form-section .field label{font-size:10px}
+.profile-form-section .field input,.profile-form-section .field textarea,.profile-form-section .field select{min-height:44px;border-radius:13px;padding:12px;font-size:11px}
+.profile-form-section .field textarea{min-height:90px}
+.profile-color-input{height:44px!important;padding:5px!important}
+.profile-preview-note{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 15px;border-radius:13px;line-height:1.9}
+.profile-note-mark{width:8px;height:8px;flex:0 0 auto;border-radius:50%;background:#a18be9;box-shadow:0 0 0 5px #a18be922}
+.profile-save-v3{width:100%;min-height:48px;margin-top:14px;font-size:11px;border-radius:14px}
+.profile-photo-frame[data-frame="minimal"]{border:1px solid var(--line);background:var(--surface,#fff);box-shadow:none}
+.profile-photo-frame[data-frame="orbit"]{border-radius:50%;padding:5px;background:conic-gradient(#69b9ed,#f18dbb,#ffd66e,#8069e8,#69b9ed)}
+.profile-photo-frame[data-frame="orbit"] .profile-photo{border-radius:50%}
+html[data-theme="dark"] .profile-identity-v3,html[data-theme="dark"] .profile-editor-v3{background:#171326;border-color:#39304e}
+html[data-theme="dark"] .profile-upload-tile{background:linear-gradient(145deg,#211b34,#19152a);border-color:#39304e}
+html[data-theme="dark"] .profile-upload-illustration,html[data-theme="dark"] .profile-heading-art{background:#302747;color:#c5b7ff}
+html[data-theme="dark"] .profile-preview-note{background:#211b34;border-color:#39304e;color:#c7bfd9}
+html[data-theme="dark"] .profile-member-mark{border-color:#514568}
+html[data-theme="dark"] .profile-photo-v3{background:linear-gradient(145deg,#302747,#38263d);border-color:#4b3d63;color:#c6b7ff}
+@media(max-width:600px){
+ .profile-cover-v3{height:190px;border-radius:20px 20px 10px 10px}
+ .profile-identity-v3{padding:17px 14px;gap:12px;flex-wrap:wrap;border-radius:10px 10px 18px 18px}
+ .profile-photo-frame{width:78px;height:78px;border-radius:24px;padding:4px}
+ .profile-photo-v3{border-radius:19px}
+ .profile-identity-text{flex:1}
+ .profile-identity-text b{font-size:16px}
+ .profile-identity-text small{font-size:9px}
+ .profile-member-mark{font-size:7px;padding:5px 8px}
+ .profile-editor-v3{padding:16px 13px}
+ .profile-upload-grid{grid-template-columns:1fr;gap:9px}
+ .profile-upload-tile{padding:12px;grid-template-columns:48px 1fr;column-gap:10px}
+ .profile-upload-illustration{width:48px;height:48px}
+ .profile-form-section .formgrid{grid-template-columns:1fr 1fr}
+ .profile-form-section .formgrid .full{grid-column:1/-1}
+}
+</style>
 
 </body></html>
